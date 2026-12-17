@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>protoagent — Native desktop manager for CLI coding agents</title>
+  <meta name="description" content="Native Rust desktop app and daemon for managing Claude Code, Antigravity CLI, opencode, and Codex sessions across local machines and remote SSH nodes.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <img src="assets/logo.svg" alt="protoagent logo">
+        <span>protoagent</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#install">Install</a>
+        <a href="#features">Features</a>
+        <a href="#downloads">Downloads</a>
+        <a href="https://github.com/protoagent/protoagent/blob/main/docs/INDEX.md">Docs</a>
+        <a class="pill" id="release-pill" href="https://github.com/protoagent/protoagent/releases/latest">
+          <span class="dot"></span>
+          <span id="nav-version">v0.8.8</span>
+        </a>
+        <a href="https://github.com/protoagent/protoagent">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero" id="install">
+      <div class="eyebrow">
+        Written in Rust · <code>GPL-3.0-only</code> · Linux &amp; macOS
+      </div>
+      <h1>Native desktop manager for CLI coding agent sessions</h1>
+      <p class="sub">
+        Supervise <strong>Claude Code</strong>, <strong>Antigravity CLI</strong>, <strong>opencode</strong>, and <strong>Codex</strong> from one GPU-accelerated window. A local daemon owns the PTY sessions — close the window, reopen it, and reconnect with full output history.
+      </p>
+
+      <div class="install-card">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="macos-brew" role="tab">macOS (Homebrew)</button>
+          <button class="tab" data-tab="curl" role="tab">Linux &amp; macOS (curl)</button>
+          <button class="tab" data-tab="linux-brew" role="tab">Linux (Homebrew)</button>
+          <button class="tab" data-tab="node" role="tab">Remote SSH Node</button>
+        </div>
+        <div class="cmd-row">
+          <code class="cmd-text" id="install-cmd">brew install --cask --no-quarantine protoagent/tap/protoagent</code>
+          <button class="copy-btn" id="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="install-note" id="install-note">
+          Installs <code>protoagent.app</code> to Applications and links the <code>protoagent</code> CLI onto <code>PATH</code>.
+        </div>
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="shot-switcher">
+        <button class="shot-btn active" data-shot="assets/feed-claude.png" type="button">Claude Code Feed</button>
+        <button class="shot-btn" data-shot="assets/feed-agy.png" type="button">Antigravity CLI Feed</button>
+      </div>
+      <div class="shot-frame">
+        <img id="preview-img" src="assets/feed-claude.png" alt="protoagent desktop interface">
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Built for supervising many agents at once</h2>
+      <p class="section-sub">Fast native UI (<code>iced</code> + <code>wgpu</code>), zero Electron overhead, and a crash-only daemon underneath.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Sessions outlive the window</h3>
+          <p><code>protoagentd</code> owns every PTY and transcript stream over a unix socket. Restart the UI or detach from the CLI without interrupting running agents.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-agent native</h3>
+          <p>First-class support for <code>claude</code>, <code>agy</code>, <code>opencode</code>, <code>codex</code>, and plain shells — with structured activity feeds, permission prompts, and model pickers.</p>
+        </div>
+        <div class="card">
+          <h3>Git worktrees &amp; PR viewer</h3>
+          <p>Launch isolated sessions on <code>pa/&lt;name&gt;</code> worktrees, inspect diffs, review GitHub PRs, and edit files without leaving the workspace.</p>
+        </div>
+        <div class="card">
+          <h3>Pipelines &amp; human gates</h3>
+          <p>Chain automated steps (<code>agent → check → human approval</code>) with retry loops, budgets, and per-step logs.</p>
+        </div>
+        <div class="card">
+          <h3>Fleet over SSH</h3>
+          <p>Connect remote Linux devboxes and servers over SSH tunnels. Move sessions between nodes and monitor CPU/RAM across your fleet.</p>
+        </div>
+        <div class="card">
+          <h3>CLI &amp; GUI over one protocol</h3>
+          <p>Use <code>protoagent new</code>, <code>ls</code>, <code>attach</code>, <code>open</code>, and <code>run</code> from any terminal — everything stays live-synced with the desktop window.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <h2>Latest release: <span id="dl-version">v0.8.8</span></h2>
+      <p class="section-sub" id="dl-sub">Prebuilt binaries with SHA256 checksums from GitHub Releases.</p>
+
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div>
+            <div class="dl-title">macOS (Apple Silicon)</div>
+            <div class="dl-meta" id="meta-macos">aarch64-apple-darwin · .zip</div>
+          </div>
+          <a class="dl-btn" id="dl-macos" href="https://github.com/protoagent/protoagent/releases/download/v0.8.8/protoagent-v0.8.8-aarch64-apple-darwin.zip">Download protoagent.app</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-title">Linux Desktop (x86_64)</div>
+            <div class="dl-meta" id="meta-linux">x86_64-unknown-linux-gnu · .tar.gz</div>
+          </div>
+          <a class="dl-btn" id="dl-linux" href="https://github.com/protoagent/protoagent/releases/download/v0.8.8/protoagent-v0.8.8-x86_64-unknown-linux-gnu.tar.gz">Download Linux Desktop</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-title">Linux Headless Node (x86_64)</div>
+            <div class="dl-meta" id="meta-node">protoagent + protoagentd · .tar.gz</div>
+          </div>
+          <a class="dl-btn" id="dl-node" href="https://github.com/protoagent/protoagent/releases/download/v0.8.8/protoagent-node-v0.8.8-x86_64-unknown-linux-gnu.tar.gz">Download Node Bundle</a>
+        </div>
+      </div>
+
+      <div class="dl-foot">
+        <a id="dl-sums" href="https://github.com/protoagent/protoagent/releases/download/v0.8.8/SHA256SUMS.txt">SHA256SUMS.txt</a>
+        <a id="dl-notes" href="https://github.com/protoagent/protoagent/releases/latest">Release notes &amp; all versions</a>
+        <a href="/install.sh">View install.sh</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div>protoagent · GPL-3.0-only · Made by <a href="https://github.com/mikeshukshin">@mikeshukshin</a></div>
+      <div class="foot-links">
+        <a href="https://github.com/protoagent/protoagent">Repository</a>
+        <a href="https://github.com/protoagent/homebrew-tap">Homebrew Tap</a>
+        <a href="https://github.com/protoagent/protoagent/releases">Releases</a>
+        <a href="https://github.com/protoagent/protoagent/issues">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const INSTALL_TABS = {
+      "macos-brew": {
+        cmd: "brew install --cask --no-quarantine protoagent/tap/protoagent",
+        note: 'Installs <code>protoagent.app</code> to Applications and links the <code>protoagent</code> CLI onto <code>PATH</code>.'
+      },
+      "curl": {
+        cmd: "curl -fsSL https://protoagent.app/install.sh | sh",
+        note: 'Downloads the latest release, verifies <code>SHA256SUMS.txt</code>, and installs into <code>~/.local/bin</code> (or <code>~/Applications</code> on macOS).'
+      },
+      "linux-brew": {
+        cmd: "brew install protoagent/tap/protoagent",
+        note: 'Installs <code>protoagent</code>, <code>protoagentd</code>, and <code>protoagent-ui</code> via Linuxbrew.'
+      },
+      "node": {
+        cmd: "curl -fsSL https://protoagent.app/install.sh | sh -s -- --node",
+        note: 'Lightweight headless bundle (<code>protoagent</code> + <code>protoagentd</code> only, ~6 MB) for remote SSH fleet nodes.'
+      }
+    };
+
+    const cmdEl = document.getElementById("install-cmd");
+    const noteEl = document.getElementById("install-note");
+    const copyBtn = document.getElementById("copy-btn");
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cfg = INSTALL_TABS[btn.dataset.tab];
+        cmdEl.textContent = cfg.cmd;
+        noteEl.innerHTML = cfg.note;
+        copyBtn.textContent = "Copy";
+      });
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(cmdEl.textContent);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+      } catch (_) {}
+    });
+
+    const previewImg = document.getElementById("preview-img");
+    document.querySelectorAll(".shot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".shot-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        previewImg.src = btn.dataset.shot;
+      });
+    });
+
+    function fmtSize(bytes) {
+      return bytes ? (bytes / (1024 * 1024)).toFixed(1) + " MB" : "";
+    }
+
+    fetch("https://api.github.com/repos/protoagent/protoagent/releases/latest")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel || !rel.tag_name) return;
+        const tag = rel.tag_name;
+        document.getElementById("nav-version").textContent = tag;
+        document.getElementById("dl-version").textContent = tag;
+        document.getElementById("release-pill").href = rel.html_url;
+        document.getElementById("dl-notes").href = rel.html_url;
+
+        const byName = new Map((rel.assets || []).map((a) => [a.name, a]));
+        const mac = byName.get(`protoagent-${tag}-aarch64-apple-darwin.zip`);
+        const lin = byName.get(`protoagent-${tag}-x86_64-unknown-linux-gnu.tar.gz`);
+        const nod = byName.get(`protoagent-node-${tag}-x86_64-unknown-linux-gnu.tar.gz`);
+        const sum = byName.get("SHA256SUMS.txt");
+
+        if (mac) {
+          document.getElementById("dl-macos").href = mac.browser_download_url;
+          document.getElementById("meta-macos").textContent = `aarch64-apple-darwin · .zip · ${fmtSize(mac.size)}`;
+        }
+        if (lin) {
+          document.getElementById("dl-linux").href = lin.browser_download_url;
+          document.getElementById("meta-linux").textContent = `x86_64-unknown-linux-gnu · .tar.gz · ${fmtSize(lin.size)}`;
+        }
+        if (nod) {
+          document.getElementById("dl-node").href = nod.browser_download_url;
+          document.getElementById("meta-node").textContent = `protoagent + protoagentd · .tar.gz · ${fmtSize(nod.size)}`;
+        }
+        if (sum) {
+          document.getElementById("dl-sums").href = sum.browser_download_url;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
