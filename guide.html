@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Guide — protoagent</title>
+  <meta name="description" content="How to install, launch the UI, run CLI coding agents, use Git worktrees, pipelines, remote SSH nodes, and auto-update protoagent.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <img src="assets/logo.svg" alt="protoagent logo">
+        <span>protoagent</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#install">Install</a>
+        <a href="/#quickstart">Quickstart</a>
+        <a href="/guide.html" class="active-link">Guide</a>
+        <a href="/#downloads">Downloads</a>
+        <a href="https://github.com/protoagent/protoagent">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap guide-layout">
+    <aside class="guide-toc">
+      <div class="toc-title">On this page</div>
+      <a href="#prerequisites">Prerequisites</a>
+      <a href="#launch-ui">Launching the UI</a>
+      <a href="#first-session">Projects &amp; Sessions</a>
+      <a href="#workspace">Workspace &amp; Tools</a>
+      <a href="#cli">CLI Reference</a>
+      <a href="#fleet">Remote SSH Nodes</a>
+      <a href="#pipelines">Pipelines</a>
+      <a href="#updating">Updating</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+    </aside>
+
+    <article class="guide-body">
+      <h1>protoagent User Guide</h1>
+      <p class="guide-lead">
+        Everything you need to install, launch the desktop UI, manage agent sessions, connect remote SSH nodes, and keep protoagent up to date.
+      </p>
+
+      <h2 id="prerequisites">1. Prerequisites</h2>
+      <p>protoagent orchestrates CLI coding agents you already have installed:</p>
+      <ul>
+        <li><strong>Linux (x86_64)</strong> or <strong>macOS (Apple Silicon)</strong>.</li>
+        <li><strong>git</strong> on your <code>PATH</code>.</li>
+        <li>At least one supported CLI agent installed and logged in: <strong>Claude Code</strong> (<code>claude</code>), <strong>Antigravity CLI</strong> (<code>agy</code>), <strong>opencode</strong> (<code>opencode</code>), or <strong>Codex</strong> (<code>codex</code>).</li>
+        <li><em>Optional:</em> a GitHub token (<code>gh auth login</code>, <code>GITHUB_TOKEN</code>, or <code>GH_TOKEN</code>) for PR status and the built-in PR viewer.</li>
+      </ul>
+
+      <h2 id="launch-ui">2. Installing &amp; Launching the UI</h2>
+      <p>protoagent ships three binaries that work together: <code>protoagent-ui</code> (desktop window), <code>protoagent</code> (CLI), and <code>protoagentd</code> (background daemon, started automatically on first launch).</p>
+
+      <h3>macOS (Apple Silicon)</h3>
+      <pre><code># Install via Homebrew (recommended)
+brew install --cask --no-quarantine protoagent/tap/protoagent
+
+# Launch the desktop UI
+open -a protoagent</code></pre>
+      <p>You can also open <strong>protoagent</strong> directly from <strong>Applications</strong> or <strong>Spotlight</strong>. If you installed via <code>curl -fsSL https://protoagent.app/install.sh | sh</code>, the app is placed in <code>~/Applications/protoagent.app</code> — launch it with <code>open ~/Applications/protoagent.app</code>.</p>
+
+      <h3>Linux (x86_64)</h3>
+      <pre><code># Install prebuilt binaries (no Rust toolchain required)
+curl -fsSL https://protoagent.app/install.sh | sh
+
+# Launch the desktop UI from terminal (or open "protoagent" from your app menu)
+protoagent-ui</code></pre>
+      <p>If <code>protoagent-ui: command not found</code> appears after installing via <code>curl | sh</code>, add <code>~/.local/bin</code> to your <code>PATH</code>:</p>
+      <pre><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc   # or ~/.zshrc
+source ~/.bashrc</code></pre>
+
+      <h2 id="first-session">3. Projects &amp; Sessions</h2>
+      <ol>
+        <li><strong>Add a project:</strong> click <strong>+ New session</strong> in the top bar, or open any git folder from the sidebar (or run <code>protoagent init</code> inside a folder).</li>
+        <li><strong>Pick an agent profile:</strong> choose <code>claude</code>, <code>agy</code>, <code>codex</code>, <code>opencode</code>, or <code>shell</code>.</li>
+        <li><strong>Worktree isolation (optional):</strong> enable <strong>Worktree</strong> (or pass <code>--worktree</code> in CLI) to run the agent on its own branch <code>pa/&lt;name&gt;</code> without touching your main working tree.</li>
+        <li><strong>Sessions outlive the window:</strong> close the UI window anytime — <code>protoagentd</code> keeps every agent running in the background. Reopen the window to reconnect with full scrollback and activity history.</li>
+      </ol>
+
+      <h2 id="workspace">4. Workspace &amp; Built-in Tools</h2>
+      <ul>
+        <li><strong>Structured Feed &amp; GPU Terminal:</strong> switch between the structured activity feed (diffs, tool outputs, inline permission approvals, model/effort pickers) and raw GPU terminal panes.</li>
+        <li><strong>Split panes &amp; tabs:</strong> open multiple sessions side by side; drag tabs between groups or into separate windows.</li>
+        <li><strong>Inspector &amp; PR Viewer:</strong> inspect touched files, links, PR reviews, CI checks, and open diffs in the built-in PR Viewer tab.</li>
+        <li><strong>Files dock:</strong> browse repository files, preview Markdown, and edit configs without leaving the app.</li>
+        <li><strong>Command Palette &amp; Shortcuts:</strong> press <code>?</code> (or open <strong>Settings → Keyboard shortcuts</strong>) to view and customize all keybindings.</li>
+      </ul>
+
+      <h2 id="cli">5. CLI Reference</h2>
+      <p>The CLI talks to the same <code>protoagentd</code> daemon over a unix socket, so everything stays live-synced with the desktop UI:</p>
+      <pre><code>protoagent init                    # register current folder as a project
+protoagent new -a claude -n fix-1  # create session, start agent, and attach
+                                   # press Ctrl-] to detach (session keeps running)
+protoagent new --worktree -n feat  # run in an isolated git worktree (branch pa/feat)
+protoagent ls                      # list sessions in this project
+protoagent open fix-1              # resume if stopped, then attach
+protoagent attach fix-1            # attach to a running session
+protoagent log fix-1               # print session output log
+protoagent rm fix-1                # remove an assignment
+protoagent daemon --restart        # restart daemon cleanly (sessions resume)
+protoagent update --check          # check for a newer release
+protoagent update                  # download &amp; install the latest release</code></pre>
+
+      <h2 id="fleet">6. Remote SSH Nodes (Fleet)</h2>
+      <p>Manage agent sessions on remote Linux devboxes or servers from your local desktop window:</p>
+      <pre><code># 1. On the remote server (installs lightweight ~6 MB headless bundle: protoagent + protoagentd)
+curl -fsSL https://protoagent.app/install.sh | sh -s -- --node
+
+# 2. On your local machine (or add via the Nodes panel in the UI)
+protoagent node add devbox user@your-server
+
+# 3. Target the remote node from CLI or UI
+protoagent --node devbox ls</code></pre>
+      <p>Make sure key-based SSH login works without a password prompt and that <code>~/.local/bin</code> is on <code>PATH</code> for non-interactive SSH shells.</p>
+
+      <h2 id="pipelines">7. Pipelines</h2>
+      <p>Define multi-step workflows (<code>agent → check → human approval</code>) in <code>.protoagent/pipelines/&lt;name&gt;.toml</code> inside any project, then start and monitor runs from the project's <strong>Pipelines</strong> tab or via <code>protoagent run &lt;pipeline&gt;</code>.</p>
+
+      <h2 id="updating">8. Updating protoagent</h2>
+      <ul>
+        <li><strong>In the desktop UI:</strong> protoagent checks for new releases automatically on startup. Open <strong>Settings → About → Check for updates</strong> (or click the <strong>Update vX.Y.Z</strong> button in the header) to update and restart in one click.</li>
+        <li><strong>From CLI:</strong> run <code>protoagent update</code>.</li>
+        <li><strong>Via Homebrew:</strong> <code>brew upgrade --cask --no-quarantine protoagent</code> (macOS) or <code>brew upgrade protoagent</code> (Linux).</li>
+      </ul>
+
+      <h2 id="troubleshooting">9. Troubleshooting</h2>
+      <ul>
+        <li><strong>macOS Gatekeeper ("app is damaged" / unverified developer):</strong> <code>protoagent.app</code> is currently ad-hoc signed. Run <code>xattr -dr com.apple.quarantine /Applications/protoagent.app</code> (or <code>~/Applications/protoagent.app</code>) once.</li>
+        <li><strong>Daemon logs:</strong> check <code>~/.protoagent/daemon.err</code> if the daemon fails to start, or restart it with <code>protoagent daemon --restart</code>.</li>
+        <li><strong>Need help?</strong> Open an issue on <a href="https://github.com/protoagent/protoagent/issues">GitHub Issues</a> or browse the <a href="https://github.com/protoagent/protoagent/blob/main/docs/INDEX.md">architecture docs</a>.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div>protoagent · GPL-3.0-only · Made by <a href="https://github.com/mikeshukshin">@mikeshukshin</a></div>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="https://github.com/protoagent/protoagent">Repository</a>
+        <a href="https://github.com/protoagent/homebrew-tap">Homebrew Tap</a>
+        <a href="https://github.com/protoagent/protoagent/releases">Releases</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

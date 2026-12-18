@@ -591,6 +591,135 @@ footer {
   color: var(--fg);
 }
 
+/* Guide page */
+.active-link {
+  color: var(--fg);
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 44px;
+  padding-top: 44px;
+  padding-bottom: 72px;
+  align-items: start;
+}
+
+.guide-toc {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--fg-2);
+}
+
+.toc-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-3);
+  margin-bottom: 6px;
+}
+
+.guide-toc a {
+  padding: 3px 0;
+}
+
+.guide-toc a:hover {
+  color: var(--fg);
+}
+
+.guide-body h1 {
+  text-align: left;
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.guide-lead {
+  font-size: 16.5px;
+  color: var(--fg-2);
+  margin-bottom: 32px;
+}
+
+.guide-body h2 {
+  margin-top: 40px;
+  margin-bottom: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 21px;
+  scroll-margin-top: 76px;
+}
+
+.guide-body h3 {
+  margin-top: 22px;
+  margin-bottom: 8px;
+  font-size: 15.5px;
+  color: var(--fg);
+}
+
+.guide-body p {
+  color: var(--fg-2);
+  margin-bottom: 14px;
+}
+
+.guide-body ul,
+.guide-body ol {
+  color: var(--fg-2);
+  padding-left: 22px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide-body p code,
+.guide-body li code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.guide-body pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.guide-body pre code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--fg);
+}
+
+.guide-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .guide-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .guide-toc {
+    position: static;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+  }
+}
+
 @media (max-width: 640px) {
   .nav-links a:not(.pill) {
     display: none;
