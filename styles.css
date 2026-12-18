@@ -7,8 +7,8 @@
   --fg: #e6e8ec;
   --fg-2: #9ba1ad;
   --fg-3: #6c727f;
-  --accent: #19aad8;
-  --accent-bg: rgba(25, 170, 216, 0.12);
+  --accent: #e88462;
+  --accent-bg: rgba(232, 132, 98, 0.12);
   --ok: #30a46c;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -34,7 +34,7 @@ html {
 body {
   min-height: 100vh;
   background:
-    radial-gradient(900px 420px at 50% -80px, rgba(25, 170, 216, 0.11), transparent 70%),
+    radial-gradient(900px 420px at 50% -80px, rgba(232, 132, 98, 0.11), transparent 70%),
     var(--bg);
 }
 
