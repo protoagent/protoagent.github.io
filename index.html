@@ -34,6 +34,7 @@
       </a>
       <nav class="nav-links">
         <a href="#install">Install</a>
+        <a href="#quickstart">Quickstart</a>
         <a href="#features">Features</a>
         <a href="#downloads">Downloads</a>
         <a href="https://github.com/protoagent/protoagent/blob/main/docs/INDEX.md">Docs</a>
@@ -82,6 +83,50 @@
         <img id="preview-img" src="assets/feed-claude.png" alt="protoagent desktop interface">
       </div>
     </div>
+
+    <section id="quickstart">
+      <h2>How to launch &amp; use</h2>
+      <p class="section-sub">Make sure at least one CLI agent (<code>claude</code>, <code>agy</code>, <code>opencode</code>, or <code>codex</code>) is installed and logged in on your <code>PATH</code>. The background daemon starts automatically on first launch.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Open the desktop app</h3>
+          <ul>
+            <li><strong>macOS:</strong> open <strong>protoagent</strong> from Applications / Spotlight, or run <code>open -a protoagent</code>.</li>
+            <li><strong>Linux:</strong> open <strong>protoagent</strong> from your app menu, or run <code>protoagent-ui</code> in a terminal.</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Add a project &amp; start a session</h3>
+          <p>Click <strong>+ New session</strong> in the top bar (or open any folder from the sidebar), pick your agent profile (<code>claude</code>, <code>agy</code>, <code>codex</code>, <code>opencode</code>, or <code>shell</code>), and optionally toggle <strong>Worktree</strong> to isolate changes on a fresh <code>pa/&lt;name&gt;</code> branch.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Close freely, update in one click</h3>
+          <p>Sessions live inside <code>protoagentd</code>, not the window — close and reopen anytime without losing output or state. To update later, open <strong>Settings → About → Check for updates</strong> or run <code>protoagent update</code>.</p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>Or drive sessions from the CLI (stays live-synced with the desktop window)</span>
+          <button class="copy-btn" id="copy-cli-btn" type="button">Copy</button>
+        </div>
+        <pre><code id="cli-snippet">cd your-project
+protoagent init                  <span class="cm"># register the current folder as a project</span>
+protoagent new -a claude -n demo <span class="cm"># start an agent session and attach (Ctrl-] detaches)</span>
+protoagent ls                    <span class="cm"># list sessions in this project</span>
+protoagent open demo             <span class="cm"># reconnect or resume anytime</span></code></pre>
+      </div>
+
+      <p class="qs-tip">
+        <strong>Tips:</strong> If you installed via <code>curl | sh</code> on Linux, ensure <code>~/.local/bin</code> is on your <code>PATH</code>. On macOS, if Gatekeeper blocks the first launch, run <code>xattr -dr com.apple.quarantine /Applications/protoagent.app</code> (or <code>~/Applications/protoagent.app</code>).
+      </p>
+    </section>
 
     <section id="features">
       <h2>Built for supervising many agents at once</h2>
@@ -204,6 +249,20 @@
         await navigator.clipboard.writeText(cmdEl.textContent);
         copyBtn.textContent = "Copied!";
         setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+      } catch (_) {}
+    });
+
+    const copyCliBtn = document.getElementById("copy-cli-btn");
+    const cliSnippet = document.getElementById("cli-snippet");
+    copyCliBtn.addEventListener("click", async () => {
+      try {
+        const plain = cliSnippet.textContent
+          .split("\n")
+          .map((l) => l.replace(/\s+#.*$/, ""))
+          .join("\n");
+        await navigator.clipboard.writeText(plain);
+        copyCliBtn.textContent = "Copied!";
+        setTimeout(() => { copyCliBtn.textContent = "Copy"; }, 1800);
       } catch (_) {}
     });
 
