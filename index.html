@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>protoagent — Native desktop manager for CLI coding agents</title>
-  <meta name="description" content="Native Rust desktop app and daemon for managing Claude Code, Antigravity CLI, opencode, and Codex sessions across local machines and remote SSH nodes.">
+  <meta name="description" content="Native Rust desktop app and crash-only daemon for supervising Claude Code, Antigravity CLI, opencode, and Codex across local machines and remote SSH nodes.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
@@ -33,14 +33,14 @@
         <span>protoagent</span>
       </a>
       <nav class="nav-links">
-        <a href="#install">Install</a>
-        <a href="#quickstart">Quickstart</a>
-        <a href="/guide.html">Guide</a>
         <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#agents">Agents</a>
         <a href="#downloads">Downloads</a>
+        <a href="/docs.html" class="nav-docs">Docs</a>
         <a class="pill" id="release-pill" href="https://github.com/protoagent/protoagent/releases/latest">
           <span class="dot"></span>
-          <span id="nav-version">v0.8.16</span>
+          <span id="nav-version">v0.8.9</span>
         </a>
         <a href="https://github.com/protoagent/protoagent">GitHub</a>
       </nav>
@@ -50,12 +50,26 @@
   <main class="wrap">
     <div class="hero" id="install">
       <div class="eyebrow">
-        Written in Rust · <code>GPL-3.0-only</code> · Linux &amp; macOS
+        Native Rust + GPU · <code>GPL-3.0-only</code> · Linux &amp; macOS
       </div>
-      <h1>Native desktop manager for CLI coding agent sessions</h1>
+      <h1>Supervise every CLI coding agent from one native workspace</h1>
       <p class="sub">
-        Supervise <strong>Claude Code</strong>, <strong>Antigravity CLI</strong>, <strong>opencode</strong>, and <strong>Codex</strong> from one GPU-accelerated window. A local daemon owns the PTY sessions — close the window, reopen it, and reconnect with full output history.
+        Run <strong>Claude Code</strong>, <strong>Antigravity CLI</strong>, <strong>opencode</strong>, and <strong>Codex</strong> side by side. A crash-only local daemon owns every PTY session — close the window, restart the UI, or connect over SSH without losing a single line of output.
       </p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="/docs.html">Read the Documentation</a>
+        <a class="btn-secondary" href="#downloads">Download Binaries</a>
+        <a class="btn-secondary" href="https://github.com/protoagent/protoagent">View on GitHub</a>
+      </div>
+
+      <div class="metrics">
+        <span><strong>0 MB</strong> Electron</span>
+        <span><strong>wgpu</strong> GPU Terminal</span>
+        <span><strong>4+</strong> CLI Agents</span>
+        <span><strong>6 MB</strong> SSH Node Binary</span>
+        <span><strong>1-click</strong> Auto-Update</span>
+      </div>
 
       <div class="install-card">
         <div class="tabs" role="tablist">
@@ -76,99 +90,239 @@
           <button class="copy-btn" id="copy-launch-btn" type="button">Copy</button>
         </div>
         <div class="install-note" id="install-note">
-          Installs <code>protoagent.app</code> to Applications and links the <code>protoagent</code> CLI onto <code>PATH</code>. Open from Spotlight/Applications or run the command above.
+          Installs <code>protoagent.app</code> to Applications and links <code>protoagent</code> onto <code>PATH</code>. See the <a href="/docs.html#launch-ui" style="color:var(--fg-2);text-decoration:underline">launch guide</a> for details.
         </div>
       </div>
     </div>
 
     <div class="preview">
       <div class="shot-switcher">
-        <button class="shot-btn active" data-shot="assets/feed-claude.png" type="button">Claude Code Feed</button>
-        <button class="shot-btn" data-shot="assets/feed-agy.png" type="button">Antigravity CLI Feed</button>
+        <button class="shot-btn active" data-shot="assets/feed-claude.png" data-caption="Claude Code — Structured Feed, Inline Diffs &amp; Permission Prompts" type="button">Structured Feed</button>
+        <button class="shot-btn" data-shot="assets/feed-plan.png" data-caption="Plan Review, Split Diffs &amp; Subagent Progress" type="button">Plan Review &amp; Split Diff</button>
+        <button class="shot-btn" data-shot="assets/feed-composer.png" data-caption="Slash Command Autocomplete, Image Attachments &amp; Model Pickers" type="button">Composer &amp; Pickers</button>
+        <button class="shot-btn" data-shot="assets/feed-agy.png" data-caption="Antigravity CLI — Native Tool Cards &amp; Diffs" type="button">Antigravity CLI</button>
       </div>
       <div class="shot-frame">
-        <img id="preview-img" src="assets/feed-claude.png" alt="protoagent desktop interface">
+        <div class="shot-bar">
+          <div class="shot-dots"><span></span><span></span><span></span></div>
+          <span id="shot-caption">Claude Code — Structured Feed, Inline Diffs &amp; Permission Prompts</span>
+          <span>protoagent-ui</span>
+        </div>
+        <img id="preview-img" src="assets/feed-claude.png" alt="protoagent desktop workspace">
       </div>
     </div>
 
-    <section id="quickstart">
-      <h2>How to launch &amp; use</h2>
-      <p class="section-sub">Make sure at least one CLI agent (<code>claude</code>, <code>agy</code>, <code>opencode</code>, or <code>codex</code>) is installed and logged in on your <code>PATH</code>. The background daemon starts automatically on first launch.</p>
-
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Open the desktop app</h3>
-          <ul>
-            <li><strong>macOS:</strong> open <strong>protoagent</strong> from Applications / Spotlight, or run <code>open -a protoagent</code>.</li>
-            <li><strong>Linux:</strong> open <strong>protoagent</strong> from your app menu, or run <code>protoagent-ui</code> in a terminal.</li>
-          </ul>
-        </div>
-
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>Add a project &amp; start a session</h3>
-          <p>Click <strong>+ New session</strong> in the top bar (or open any folder from the sidebar), pick your agent profile (<code>claude</code>, <code>agy</code>, <code>codex</code>, <code>opencode</code>, or <code>shell</code>), and optionally toggle <strong>Worktree</strong> to isolate changes on a fresh <code>pa/&lt;name&gt;</code> branch.</p>
-        </div>
-
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>Close freely, update in one click</h3>
-          <p>Sessions live inside <code>protoagentd</code>, not the window — close and reopen anytime without losing output or state. To update later, open <strong>Settings → About → Check for updates</strong> or run <code>protoagent update</code>.</p>
-        </div>
-      </div>
-
-      <div class="code-block">
-        <div class="code-head">
-          <span>Or drive sessions from the CLI (stays live-synced with the desktop window)</span>
-          <button class="copy-btn" id="copy-cli-btn" type="button">Copy</button>
-        </div>
-        <pre><code id="cli-snippet">cd your-project
-protoagent init                  <span class="cm"># register the current folder as a project</span>
-protoagent new -a claude -n demo <span class="cm"># start an agent session and attach (Ctrl-] detaches)</span>
-protoagent ls                    <span class="cm"># list sessions in this project</span>
-protoagent open demo             <span class="cm"># reconnect or resume anytime</span></code></pre>
-      </div>
-
-      <p class="qs-tip">
-        <strong>Tips:</strong> If you installed via <code>curl | sh</code> on Linux, ensure <code>~/.local/bin</code> is on your <code>PATH</code>. On macOS, if Gatekeeper blocks the first launch, run <code>xattr -dr com.apple.quarantine /Applications/protoagent.app</code> (or <code>~/Applications/protoagent.app</code>). <a href="/guide.html">Read the full User Guide →</a>
-      </p>
-    </section>
-
     <section id="features">
-      <h2>Built for supervising many agents at once</h2>
-      <p class="section-sub">Fast native UI (<code>iced</code> + <code>wgpu</code>), zero Electron overhead, and a crash-only daemon underneath.</p>
+      <div class="kicker">Capabilities</div>
+      <h2>Built for running 10+ coding agents in parallel</h2>
+      <p class="section-sub">Stop hunting through tmux panes and browser tabs. protoagent combines a daemon-backed multiplexer, structured agent feeds, Git worktrees, PR reviews, pipelines, and SSH fleet management in one native binary.</p>
       <div class="grid">
         <div class="card">
+          <span class="card-tag">Daemon</span>
           <h3>Sessions outlive the window</h3>
-          <p><code>protoagentd</code> owns every PTY and transcript stream over a unix socket. Restart the UI or detach from the CLI without interrupting running agents.</p>
+          <p><code>protoagentd</code> owns every PTY and transcript stream over a unix socket. Close the window, restart the UI, or switch machines — your agents keep running with full ring-buffered output history.</p>
         </div>
         <div class="card">
-          <h3>Multi-agent native</h3>
-          <p>First-class support for <code>claude</code>, <code>agy</code>, <code>opencode</code>, <code>codex</code>, and plain shells — with structured activity feeds, permission prompts, and model pickers.</p>
+          <span class="card-tag">Feed + Terminal</span>
+          <h3>Structured feed &amp; GPU terminal</h3>
+          <p>Read clean diffs, tool outputs, plan reviews, and inline permission prompts in the structured feed — or drop into a full <code>wgpu</code>-accelerated <code>alacritty_terminal</code> pane with splits and multi-window tabs.</p>
         </div>
         <div class="card">
-          <h3>Git worktrees &amp; PR viewer</h3>
-          <p>Launch isolated sessions on <code>pa/&lt;name&gt;</code> worktrees, inspect diffs, review GitHub PRs, and edit files without leaving the workspace.</p>
+          <span class="card-tag">Git &amp; GitHub</span>
+          <h3>Worktrees, PR Viewer &amp; Files</h3>
+          <p>Launch isolated sessions on <code>pa/&lt;name&gt;</code> git worktrees, review pull requests with hybrid git/REST diffs and inline review threads, check CI logs, and edit files with live Markdown preview.</p>
         </div>
         <div class="card">
+          <span class="card-tag">Orchestration</span>
           <h3>Pipelines &amp; human gates</h3>
-          <p>Chain automated steps (<code>agent → check → human approval</code>) with retry loops, budgets, and per-step logs.</p>
+          <p>Chain multi-step workflows (<code>agent → check → human approval</code>) in <code>.protoagent/pipelines/*.toml</code> with retry loops, resource budgets, and per-step handoff artifacts.</p>
         </div>
         <div class="card">
-          <h3>Fleet over SSH</h3>
-          <p>Connect remote Linux devboxes and servers over SSH tunnels. Move sessions between nodes and monitor CPU/RAM across your fleet.</p>
+          <span class="card-tag">Fleet</span>
+          <h3>Remote Linux nodes over SSH</h3>
+          <p>Install the 6 MB headless bundle (<code>--node</code>) on any Linux server, connect over SSH tunnels, monitor live CPU/RAM/disk gauges, and migrate live sessions between machines with <code>protoagent move</code>.</p>
         </div>
         <div class="card">
-          <h3>CLI &amp; GUI over one protocol</h3>
-          <p>Use <code>protoagent new</code>, <code>ls</code>, <code>attach</code>, <code>open</code>, and <code>run</code> from any terminal — everything stays live-synced with the desktop window.</p>
+          <span class="card-tag">Reliability</span>
+          <h3>Crash-only &amp; zero zombies</h3>
+          <p>Bounded ring buffers per session, Linux subreaper &amp; cgroup/rlimit memory budgets, zero external runtime dependencies, and 1-click self-updates with automatic daemon resume.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="kicker">Deep Dive</div>
+      <h2>Designed like systems software, not a web wrapper</h2>
+      <p class="section-sub">Every layer has a strict boundary: state lives on disk inside your project folder, the daemon owns processes and sockets, and the GUI and CLI are thin, replaceable views.</p>
+
+      <div class="spotlight">
+        <div class="spot-text">
+          <h3>Daemon-first architecture</h3>
+          <p><code>protoagent-ui</code> and the <code>protoagent</code> CLI speak the same binary-framed v2 protocol over <code>~/.protoagent/daemon.sock</code>. Either client can be killed or restarted at any moment without touching running agents.</p>
+          <ul class="spot-list">
+            <li><strong>Zero-copy fan-out:</strong> bounded ring buffer per session; slow clients get a gap event and resync from disk without stalling the agent.</li>
+            <li><strong>Project folder is the source of truth:</strong> assignments, pipelines, and roles live in <code>&lt;project&gt;/.protoagent/</code> — no opaque global database.</li>
+            <li><strong>Seamless upgrades:</strong> clients detect a replaced <code>protoagentd</code> binary by inode/mtime and offer a one-click daemon restart that resumes every live session.</li>
+          </ul>
+        </div>
+        <div class="spot-visual">
+          <div class="spot-panel">
+            <div class="spot-panel-head"><span>Architecture</span><span>Unix Socket · Protocol v2</span></div>
+            <pre>┌──────────────────┐   ┌──────────────────┐
+│  <span class="kw">protoagent-ui</span>   │   │  <span class="kw">protoagent</span> CLI  │
+│  iced + wgpu GPU │   │  init / new / ls │
+└────────┬─────────┘   └────────┬─────────┘
+         │    unix socket       │
+         └──────────┬───────────┘
+                    ▼
+         ┌─────────────────────┐
+         │     <span class="ok">protoagentd</span>     │  <span class="cm">crash-only daemon</span>
+         │  subreaper · cgroup │  <span class="cm">ring buffers · hooks</span>
+         └──┬───────┬───────┬──┘
+            │       │       │
+            ▼       ▼       ▼
+         <span class="hl">claude</span>    <span class="hl">agy</span>   <span class="hl">opencode</span>  <span class="cm">PTY / headless + SSH fleet</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="spotlight reverse">
+        <div class="spot-text">
+          <h3>Declarative pipelines with human gates</h3>
+          <p>Define repeatable engineering loops right inside your repository. Combine autonomous agent steps, deterministic shell checks (<code>cargo clippy</code>, test suites, CI watchers), and explicit human approval gates.</p>
+          <ul class="spot-list">
+            <li><strong>Automatic retry loops:</strong> route failed lint or test checks back to the coding agent with the failure output attached.</li>
+            <li><strong>Per-step budgets:</strong> cap wall time, turns, or cost so runaway loops stop cleanly.</li>
+            <li><strong>Shared visibility:</strong> watch pipeline graphs live in the UI or trigger them from CI/CLI via <code>protoagent run</code>.</li>
+          </ul>
+        </div>
+        <div class="spot-visual">
+          <div class="spot-panel">
+            <div class="spot-panel-head"><span>.protoagent/pipelines/feature.toml</span><span>TOML</span></div>
+            <pre><span class="kw">name</span> = "feature"
+
+[[<span class="kw">steps</span>]]
+id = "plan"
+kind = "agent"
+profile = "claude"
+prompt = "Inspect the codebase and write an implementation plan."
+
+[[<span class="kw">steps</span>]]
+id = "approve-plan"
+kind = "gate"
+question = "Approve the plan before editing code?"
+
+[[<span class="kw">steps</span>]]
+id = "code"
+kind = "agent"
+profile = "claude"
+worktree = <span class="ok">true</span>
+
+[[<span class="kw">steps</span>]]
+id = "test"
+kind = "check"
+command = "cargo test --workspace"
+on_fail = "code"   <span class="cm"># loop back to agent with test output</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="spotlight">
+        <div class="spot-text">
+          <h3>SSH Fleet &amp; live session migration</h3>
+          <p>Run heavy builds and agent sessions on remote Linux devboxes while keeping the responsive native UI on your laptop. No VPN or open inbound ports — everything tunnels over your existing <code>~/.ssh/config</code>.</p>
+          <ul class="spot-list">
+            <li><strong>6 MB headless node:</strong> install only <code>protoagent</code> + <code>protoagentd</code> on servers with <code>install.sh --node</code>.</li>
+            <li><strong>Move sessions across machines:</strong> <code>protoagent move</code> packages the agent conversation and worktree branch (auto-committing dirty changes as WIP) and resumes it on the target machine.</li>
+            <li><strong>Live machine telemetry:</strong> CPU, RAM, load average, and disk usage per node right in the rail.</li>
+          </ul>
+        </div>
+        <div class="spot-visual">
+          <div class="spot-panel">
+            <div class="spot-panel-head"><span>Remote SSH Fleet</span><span>Shell</span></div>
+            <pre><span class="cm"># 1. Install lightweight headless daemon on your Linux server</span>
+ssh devbox 'curl -fsSL https://protoagent.app/install.sh | sh -s -- --node'
+
+<span class="cm"># 2. Pair the node from your laptop (reuses ~/.ssh/config)</span>
+protoagent node add devbox devbox
+
+<span class="cm"># 3. Launch a worktree session remotely</span>
+protoagent --node devbox new -a claude --worktree -n refactor
+
+<span class="cm"># 4. Move the live session + WIP branch back to your laptop</span>
+protoagent move refactor --from devbox</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agents">
+      <div class="kicker">Compatibility</div>
+      <h2>Works with the CLI agents you already use</h2>
+      <p class="section-sub">protoagent wraps your existing, logged-in agent CLIs — no API key lock-in, no proxy server, and no custom fork required.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>Profile</th>
+              <th>PTY Terminal</th>
+              <th>Structured Feed</th>
+              <th>Session Resume</th>
+              <th>Worktrees &amp; Fleet</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Claude Code</strong></td>
+              <td><code>claude</code></td>
+              <td><span class="badge-ok">Full</span></td>
+              <td><span class="badge-ok">Full + Hooks</span></td>
+              <td><span class="badge-ok">Yes</span></td>
+              <td><span class="badge-ok">Yes</span></td>
+            </tr>
+            <tr>
+              <td><strong>Antigravity CLI</strong></td>
+              <td><code>agy</code></td>
+              <td><span class="badge-ok">Full</span></td>
+              <td><span class="badge-ok">Full + Pickers</span></td>
+              <td><span class="badge-ok">Yes</span></td>
+              <td><span class="badge-ok">Yes</span></td>
+            </tr>
+            <tr>
+              <td><strong>opencode</strong></td>
+              <td><code>opencode</code></td>
+              <td><span class="badge-ok">Full</span></td>
+              <td><span class="badge-ok">Transcript</span></td>
+              <td><span class="badge-ok">Yes</span></td>
+              <td><span class="badge-ok">Yes</span></td>
+            </tr>
+            <tr>
+              <td><strong>Codex CLI</strong></td>
+              <td><code>codex</code></td>
+              <td><span class="badge-ok">Full</span></td>
+              <td><span class="badge-ok">Transcript</span></td>
+              <td><span class="badge-ok">Yes</span></td>
+              <td><span class="badge-ok">Yes</span></td>
+            </tr>
+            <tr>
+              <td><strong>Interactive Shell</strong></td>
+              <td><code>shell</code></td>
+              <td><span class="badge-ok">Full</span></td>
+              <td><span class="badge-muted">Terminal only</span></td>
+              <td><span class="badge-muted">PTY</span></td>
+              <td><span class="badge-ok">Yes</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <section id="downloads">
-      <h2>Latest release: <span id="dl-version">v0.8.16</span></h2>
-      <p class="section-sub" id="dl-sub">Prebuilt binaries with SHA256 checksums from GitHub Releases.</p>
+      <div class="kicker">Releases</div>
+      <h2>Latest release: <span id="dl-version">v0.8.9</span></h2>
+      <p class="section-sub" id="dl-sub">Prebuilt binaries with SHA256 checksums directly from GitHub Releases. Built-in auto-update keeps you current from <code>Settings → About</code> or <code>protoagent update</code>.</p>
 
       <div class="dl-grid">
         <div class="dl-card">
@@ -176,7 +330,7 @@ protoagent open demo             <span class="cm"># reconnect or resume anytime<
             <div class="dl-title">macOS (Apple Silicon)</div>
             <div class="dl-meta" id="meta-macos">aarch64-apple-darwin · .zip</div>
           </div>
-          <a class="dl-btn" id="dl-macos" href="https://github.com/protoagent/protoagent/releases/download/v0.8.16/protoagent-v0.8.16-aarch64-apple-darwin.zip">Download protoagent.app</a>
+          <a class="dl-btn" id="dl-macos" href="https://github.com/protoagent/protoagent/releases/download/v0.8.9/protoagent-v0.8.9-aarch64-apple-darwin.zip">Download protoagent.app</a>
         </div>
 
         <div class="dl-card">
@@ -184,7 +338,7 @@ protoagent open demo             <span class="cm"># reconnect or resume anytime<
             <div class="dl-title">Linux Desktop (x86_64)</div>
             <div class="dl-meta" id="meta-linux">x86_64-unknown-linux-gnu · .tar.gz</div>
           </div>
-          <a class="dl-btn" id="dl-linux" href="https://github.com/protoagent/protoagent/releases/download/v0.8.16/protoagent-v0.8.16-x86_64-unknown-linux-gnu.tar.gz">Download Linux Desktop</a>
+          <a class="dl-btn" id="dl-linux" href="https://github.com/protoagent/protoagent/releases/download/v0.8.9/protoagent-v0.8.9-x86_64-unknown-linux-gnu.tar.gz">Download Linux Desktop</a>
         </div>
 
         <div class="dl-card">
@@ -192,26 +346,55 @@ protoagent open demo             <span class="cm"># reconnect or resume anytime<
             <div class="dl-title">Linux Headless Node (x86_64)</div>
             <div class="dl-meta" id="meta-node">protoagent + protoagentd · .tar.gz</div>
           </div>
-          <a class="dl-btn" id="dl-node" href="https://github.com/protoagent/protoagent/releases/download/v0.8.16/protoagent-node-v0.8.16-x86_64-unknown-linux-gnu.tar.gz">Download Node Bundle</a>
+          <a class="dl-btn" id="dl-node" href="https://github.com/protoagent/protoagent/releases/download/v0.8.9/protoagent-node-v0.8.9-x86_64-unknown-linux-gnu.tar.gz">Download Node Bundle</a>
         </div>
       </div>
 
       <div class="dl-foot">
-        <a id="dl-sums" href="https://github.com/protoagent/protoagent/releases/download/v0.8.16/SHA256SUMS.txt">SHA256SUMS.txt</a>
+        <a id="dl-sums" href="https://github.com/protoagent/protoagent/releases/download/v0.8.9/SHA256SUMS.txt">SHA256SUMS.txt</a>
         <a id="dl-notes" href="https://github.com/protoagent/protoagent/releases/latest">Release notes &amp; all versions</a>
-        <a href="/install.sh">View install.sh</a>
+        <a href="/install.sh">Inspect install.sh</a>
+        <a href="/docs.html">Read full documentation →</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap foot-inner">
-      <div>protoagent · GPL-3.0-only · Made by <a href="https://github.com/mikeshukshin">@mikeshukshin</a></div>
-      <div class="foot-links">
-        <a href="https://github.com/protoagent/protoagent">Repository</a>
-        <a href="https://github.com/protoagent/homebrew-tap">Homebrew Tap</a>
-        <a href="https://github.com/protoagent/protoagent/releases">Releases</a>
-        <a href="https://github.com/protoagent/protoagent/issues">Issues</a>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/">
+            <img src="assets/logo.svg" alt="protoagent logo">
+            <span>protoagent</span>
+          </a>
+          <p>Native Rust desktop manager and crash-only daemon for supervising CLI coding agents across local machines and remote SSH nodes.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Documentation</h4>
+          <a href="/docs.html#install">Installation</a>
+          <a href="/docs.html#launch-ui">Launching the UI</a>
+          <a href="/docs.html#pipelines">Pipelines</a>
+          <a href="/docs.html#fleet">Remote SSH Nodes</a>
+          <a href="/docs.html#cli">CLI Reference</a>
+        </div>
+        <div class="foot-col">
+          <h4>Distribution</h4>
+          <a href="#downloads">Direct Downloads</a>
+          <a href="https://github.com/protoagent/homebrew-tap">Homebrew Tap</a>
+          <a href="/install.sh">install.sh Script</a>
+          <a href="https://github.com/protoagent/protoagent/releases">GitHub Releases</a>
+        </div>
+        <div class="foot-col">
+          <h4>Project</h4>
+          <a href="https://github.com/protoagent/protoagent">Source Code</a>
+          <a href="https://github.com/protoagent/protoagent/blob/main/docs/INDEX.md">Architecture Docs</a>
+          <a href="https://github.com/protoagent/protoagent/issues">Issue Tracker</a>
+          <a href="https://github.com/protoagent/protoagent/blob/main/LICENSE">GPL-3.0-only License</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>protoagent · GPL-3.0-only · Created by <a href="https://github.com/mikeshukshin" style="text-decoration:underline">@mikeshukshin</a></div>
+        <div>Linux (x86_64) &amp; macOS (Apple Silicon)</div>
       </div>
     </div>
   </footer>
@@ -222,7 +405,7 @@ protoagent open demo             <span class="cm"># reconnect or resume anytime<
         cmd: "brew install --cask --no-quarantine protoagent/tap/protoagent",
         launchLabel: "Launch UI",
         launchCmd: "open -a protoagent",
-        note: 'Installs <code>protoagent.app</code> to Applications and links the <code>protoagent</code> CLI onto <code>PATH</code>. Open from Spotlight/Applications or run the command above.'
+        note: 'Installs <code>protoagent.app</code> to Applications and links <code>protoagent</code> onto <code>PATH</code>. See the <a href="/docs.html#launch-ui" style="color:var(--fg-2);text-decoration:underline">launch guide</a> for details.'
       },
       "curl": {
         cmd: "curl -fsSL https://protoagent.app/install.sh | sh",
@@ -265,42 +448,26 @@ protoagent open demo             <span class="cm"># reconnect or resume anytime<
       });
     });
 
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(cmdEl.textContent);
-        copyBtn.textContent = "Copied!";
-        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
-      } catch (_) {}
-    });
-
-    copyLaunchBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(launchCmdEl.textContent);
-        copyLaunchBtn.textContent = "Copied!";
-        setTimeout(() => { copyLaunchBtn.textContent = "Copy"; }, 1800);
-      } catch (_) {}
-    });
-
-    const copyCliBtn = document.getElementById("copy-cli-btn");
-    const cliSnippet = document.getElementById("cli-snippet");
-    copyCliBtn.addEventListener("click", async () => {
-      try {
-        const plain = cliSnippet.textContent
-          .split("\n")
-          .map((l) => l.replace(/\s+#.*$/, ""))
-          .join("\n");
-        await navigator.clipboard.writeText(plain);
-        copyCliBtn.textContent = "Copied!";
-        setTimeout(() => { copyCliBtn.textContent = "Copy"; }, 1800);
-      } catch (_) {}
-    });
+    function wireCopy(button, target) {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          button.textContent = "Copied!";
+          setTimeout(() => { button.textContent = "Copy"; }, 1800);
+        } catch (_) {}
+      });
+    }
+    wireCopy(copyBtn, cmdEl);
+    wireCopy(copyLaunchBtn, launchCmdEl);
 
     const previewImg = document.getElementById("preview-img");
+    const captionEl = document.getElementById("shot-caption");
     document.querySelectorAll(".shot-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".shot-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         previewImg.src = btn.dataset.shot;
+        captionEl.textContent = btn.dataset.caption;
       });
     });
 
