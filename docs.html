@@ -54,7 +54,7 @@
         <a href="#agents">Agents &amp; Profiles</a>
         <a href="#worktrees">Git Worktrees</a>
         <a href="#feed-terminal">Feed &amp; GPU Terminal</a>
-        <a href="#workspace">PR Viewer &amp; Files</a>
+        <a href="#workspace">PR Viewer, Linear &amp; Files</a>
       </div>
       <div class="docs-group">
         <div class="docs-group-title">SSH Fleet &amp; Workflows</div>
@@ -154,12 +154,17 @@ launch = "agy"</code></pre></div>
         <li><strong>GPU Terminal:</strong> full <code>wgpu</code>-accelerated <code>alacritty_terminal</code> emulator with Kitty keyboard protocol, OSC-8 hyperlinks, OSC-52 clipboard, split panes, tab groups, and detachable windows.</li>
       </ul>
 
-      <h2 id="workspace">PR Viewer, Inspector &amp; Files</h2>
+      <h2 id="workspace">PR Viewer, Linear &amp; Files</h2>
       <ul>
         <li><strong>Inspector:</strong> live session status, touched files, detected PR/issue links, CPU/RAM metrics, and structured activity timeline.</li>
         <li><strong>Built-in PR Viewer:</strong> inspect open GitHub pull requests with hybrid git/REST diffs, inline review comments, CI job logs, and one-click actions to hand review threads directly to an agent.</li>
+        <li><strong>Linear integration:</strong> any <code>https://linear.app/&lt;workspace&gt;/issue/&lt;ID&gt;</code> URL mentioned in a session is automatically detected and polled via the Linear GraphQL API — showing live title, workflow state, and comments right in the inspector.</li>
         <li><strong>Files Dock:</strong> browse repository trees (local or remote over SSH), preview rendered Markdown side by side, and validate JSON/TOML/YAML configs inline.</li>
       </ul>
+      <h3>Enabling Linear</h3>
+      <p>Create a personal API key in Linear and add it to <code>&lt;project&gt;/.env.proto</code> (kept local to that project):</p>
+      <div class="docs-pre"><pre><code># &lt;project&gt;/.env.proto
+LINEAR_API_KEY=lin_api_...</code></pre></div>
 
       <h2 id="pipelines">Pipelines &amp; Human Gates</h2>
       <p>Save pipeline definitions in <code>&lt;project&gt;/.protoagent/pipelines/&lt;name&gt;.toml</code> to chain autonomous agent steps, shell checks, and human decision gates:</p>
@@ -267,6 +272,7 @@ protoagent --node devbox ls</code></pre></div>
         <li><code>~/.protoagent/nodes.json</code> — registered remote SSH nodes.</li>
         <li><code>~/.protoagent/profiles.toml</code> — global agent profile overrides.</li>
         <li><code>&lt;project&gt;/.protoagent/</code> — per-project assignments, roles, and <code>pipelines/*.toml</code>.</li>
+        <li><code>&lt;project&gt;/.env.proto</code> — optional per-project secrets (e.g. <code>LINEAR_API_KEY</code> for live Linear issue cards).</li>
       </ul>
 
       <h2 id="updating">Updating</h2>
