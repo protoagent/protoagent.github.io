@@ -24,17 +24,23 @@
         <span>protoagent</span>
       </a>
       <nav class="nav-links">
-        <a href="/#features">Features</a>
-        <a href="/#architecture">Architecture</a>
-        <a href="/#downloads">Downloads</a>
+        <a href="/#workflow">Features</a>
+        <a href="/#fleet">SSH Fleet</a>
+        <a href="/#craft">Architecture</a>
         <a href="/docs.html" class="active-link nav-docs">Docs</a>
         <a href="https://github.com/protoagent/protoagent">GitHub</a>
+        <a href="/download.html" class="nav-cta">Download</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap docs-layout">
     <aside class="docs-sidebar" id="docs-nav">
+      <div class="docs-search-wrap">
+        <input class="docs-search" id="docs-search" type="search" placeholder="Search docs…" aria-label="Search documentation">
+        <span class="docs-kbd">/</span>
+      </div>
+      <div class="docs-results" id="docs-results"></div>
       <div class="docs-group">
         <div class="docs-group-title">Getting Started</div>
         <a href="#overview">Overview</a>
@@ -43,18 +49,18 @@
         <a href="#first-session">First Session</a>
       </div>
       <div class="docs-group">
-        <div class="docs-group-title">Core Concepts</div>
+        <div class="docs-group-title">Multi-Agent Sessions</div>
         <a href="#daemon">Daemon &amp; Architecture</a>
         <a href="#agents">Agents &amp; Profiles</a>
         <a href="#worktrees">Git Worktrees</a>
         <a href="#feed-terminal">Feed &amp; GPU Terminal</a>
+        <a href="#workspace">PR Viewer &amp; Files</a>
       </div>
       <div class="docs-group">
-        <div class="docs-group-title">Workflows</div>
-        <a href="#workspace">PR Viewer &amp; Files</a>
-        <a href="#pipelines">Pipelines &amp; Gates</a>
+        <div class="docs-group-title">SSH Fleet &amp; Workflows</div>
         <a href="#fleet">Remote SSH Fleet</a>
         <a href="#move">Moving Sessions</a>
+        <a href="#pipelines">Pipelines &amp; Gates</a>
       </div>
       <div class="docs-group">
         <div class="docs-group-title">Reference</div>
@@ -184,16 +190,18 @@ on_fail = "implement"</code></pre></div>
       <p>Start runs from the project's <strong>Pipelines</strong> tab or via <code>protoagent run feature</code>.</p>
 
       <h2 id="fleet">Remote SSH Fleet</h2>
-      <p>Connect remote Linux machines over standard SSH tunnels without opening ports or configuring a VPN:</p>
+      <p>Connect remote Linux devboxes and servers over standard SSH tunnels without opening inbound ports or configuring a VPN. All tunnels reuse your existing <code>~/.ssh/config</code> aliases and SSH keys.</p>
       <div class="docs-pre"><pre><code># 1. Install the 6 MB headless bundle on the remote server
 ssh devbox 'curl -fsSL https://protoagent.app/install.sh | sh -s -- --node'
 
-# 2. Register the node locally (uses ~/.ssh/config aliases or user@host)
+# 2. Register the node locally (or click + Add node in the UI)
 protoagent node add devbox devbox
 
-# 3. Inspect machine telemetry and run commands remotely
+# 3. Inspect machine telemetry and start remote worktree sessions
 protoagent node info devbox
+protoagent --node devbox new -a claude --worktree -n refactor
 protoagent --node devbox ls</code></pre></div>
+      <p>Once paired, remote nodes appear in the desktop sidebar with live CPU, RAM, load average, and disk gauges. You can open remote sessions in tabs next to local ones, browse and edit remote files over SSH, and view GitHub PRs from remote repos.</p>
       <div class="callout">
         <strong>Non-interactive SSH PATH:</strong> ensure <code>~/.local/bin</code> is added to <code>PATH</code> before any interactive guard in the remote <code>~/.bashrc</code> or <code>~/.profile</code> so <code>ssh host protoagent node-info</code> finds the binary.
       </div>
@@ -306,8 +314,56 @@ protoagent --node devbox ls</code></pre></div>
       wrap.appendChild(btn);
     });
 
+    // Live sidebar search (Ctrl+K or /)
+    const searchInput = document.getElementById("docs-search");
+    const resultsBox = document.getElementById("docs-results");
+    const sections = Array.from(document.querySelectorAll(".docs-body h2[id]")).map((h) => {
+      let text = h.textContent + " ";
+      let el = h.nextElementSibling;
+      while (el && el.tagName !== "H2") {
+        text += el.textContent + " ";
+        el = el.nextElementSibling;
+      }
+      return { id: h.id, title: h.textContent.trim(), hay: text.toLowerCase() };
+    });
+
+    function renderSearch(q) {
+      const term = q.trim().toLowerCase();
+      if (!term) {
+        resultsBox.classList.remove("open");
+        resultsBox.innerHTML = "";
+        return;
+      }
+      const hits = sections.filter((s) => s.hay.includes(term)).slice(0, 8);
+      if (!hits.length) {
+        resultsBox.innerHTML = '<a href="#" onclick="return false" style="color:var(--fg-3)">No matches</a>';
+      } else {
+        resultsBox.innerHTML = hits
+          .map((s) => `<a href="#${s.id}">${s.title}<span class="res-sec">#${s.id}</span></a>`)
+          .join("");
+      }
+      resultsBox.classList.add("open");
+    }
+
+    searchInput.addEventListener("input", () => renderSearch(searchInput.value));
+    resultsBox.addEventListener("click", () => {
+      searchInput.value = "";
+      renderSearch("");
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (e.key === "Escape" && document.activeElement === searchInput) {
+        searchInput.value = "";
+        renderSearch("");
+        searchInput.blur();
+      }
+    });
+
     // Highlight active section in sidebar on scroll
-    const links = Array.from(document.querySelectorAll("#docs-nav a"));
+    const links = Array.from(document.querySelectorAll("#docs-nav .docs-group a"));
     const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
     const observer = new IntersectionObserver(
       (entries) => {

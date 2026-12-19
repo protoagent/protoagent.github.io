@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download — protoagent</title>
+  <meta name="description" content="Download protoagent for macOS (Apple Silicon) and Linux (x86_64) via Homebrew, curl installer, or direct GitHub Release archives.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <img src="assets/logo.svg" alt="protoagent logo">
+        <span>protoagent</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#workflow">Features</a>
+        <a href="/#fleet">SSH Fleet</a>
+        <a href="/#craft">Architecture</a>
+        <a href="/docs.html" class="nav-docs">Docs</a>
+        <a href="https://github.com/protoagent/protoagent">GitHub</a>
+        <a class="pill" id="release-pill" href="https://github.com/protoagent/protoagent/releases/latest">
+          <span class="dot"></span>
+          <span id="nav-version">v0.8.9</span>
+        </a>
+        <a href="/download.html" class="nav-cta">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero" style="padding-bottom:32px;text-align:left">
+      <div class="kicker">Install &amp; Launch</div>
+      <h1 style="margin:0 0 14px;max-width:700px">Download protoagent <span id="dl-version" style="color:var(--accent)">v0.8.9</span></h1>
+      <p class="sub" style="margin:0 0 28px;max-width:680px">
+        Prebuilt native binaries for <strong>macOS (Apple Silicon)</strong> and <strong>Linux (x86_64)</strong> with SHA256 verification. Requires <code>git</code> and at least one CLI agent (<code>claude</code>, <code>agy</code>, <code>opencode</code>, or <code>codex</code>) on <code>PATH</code>.
+      </p>
+
+      <div class="install-card">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="macos-brew" role="tab">macOS (Homebrew)</button>
+          <button class="tab" data-tab="curl" role="tab">Linux &amp; macOS (curl)</button>
+          <button class="tab" data-tab="linux-brew" role="tab">Linux (Homebrew)</button>
+          <button class="tab" data-tab="node" role="tab">Remote SSH Node</button>
+        </div>
+        <div class="cmd-row">
+          <code class="cmd-text" id="install-cmd">brew install --cask --no-quarantine protoagent/tap/protoagent</code>
+          <button class="copy-btn" id="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="launch-row">
+          <div class="launch-left">
+            <span class="launch-label" id="launch-label">Launch UI</span>
+            <code class="launch-cmd" id="launch-cmd">open -a protoagent</code>
+          </div>
+          <button class="copy-btn" id="copy-launch-btn" type="button">Copy</button>
+        </div>
+        <div class="install-note" id="install-note">
+          Installs <code>protoagent.app</code> to Applications and links <code>protoagent</code> onto <code>PATH</code>. Open from Spotlight/Applications or run the launch command above.
+        </div>
+      </div>
+    </div>
+
+    <section style="padding-top:44px">
+      <div class="kicker">Direct Archives</div>
+      <h2>GitHub Release artifacts</h2>
+      <p class="section-sub">Download verified archives directly. The background daemon <code>protoagentd</code> starts automatically the first time you open the UI or run a CLI command.</p>
+
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div>
+            <div class="dl-title">macOS (Apple Silicon)</div>
+            <div class="dl-meta" id="meta-macos">aarch64-apple-darwin · .zip</div>
+          </div>
+          <a class="dl-btn" id="dl-macos" href="https://github.com/protoagent/protoagent/releases/download/v0.8.9/protoagent-v0.8.9-aarch64-apple-darwin.zip">Download protoagent.app</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-title">Linux Desktop (x86_64)</div>
+            <div class="dl-meta" id="meta-linux">x86_64-unknown-linux-gnu · .tar.gz</div>
+          </div>
+          <a class="dl-btn" id="dl-linux" href="https://github.com/protoagent/protoagent/releases/download/v0.8.9/protoagent-v0.8.9-x86_64-unknown-linux-gnu.tar.gz">Download Linux Desktop</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-title">Linux Headless Node (x86_64)</div>
+            <div class="dl-meta" id="meta-node">protoagent + protoagentd · .tar.gz</div>
+          </div>
+          <a class="dl-btn" id="dl-node" href="https://github.com/protoagent/protoagent/releases/download/v0.8.9/protoagent-node-v0.8.9-x86_64-unknown-linux-gnu.tar.gz">Download Node Bundle</a>
+        </div>
+      </div>
+
+      <div class="dl-foot">
+        <a id="dl-sums" href="https://github.com/protoagent/protoagent/releases/download/v0.8.9/SHA256SUMS.txt">SHA256SUMS.txt</a>
+        <a id="dl-notes" href="https://github.com/protoagent/protoagent/releases/latest">Release notes &amp; all versions</a>
+        <a href="/install.sh">Inspect install.sh</a>
+        <a href="/docs.html#launch-ui">Troubleshooting &amp; PATH setup →</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">After Installing</div>
+      <h2>How to launch &amp; stay up to date</h2>
+      <div class="bento">
+        <div class="bento-cell">
+          <div class="bento-tag">macOS</div>
+          <h3>Launch from Applications or Terminal</h3>
+          <p>Open <strong>protoagent</strong> from Spotlight / Applications, or run <code>open -a protoagent</code>. Releases are currently ad-hoc signed: if Gatekeeper prompts on first launch, run <code>xattr -dr com.apple.quarantine /Applications/protoagent.app</code> once.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-tag">Linux</div>
+          <h3>Launch from App Menu or Terminal</h3>
+          <p>Open <strong>protoagent</strong> from your desktop launcher, or run <code>protoagent-ui</code>. If installed via <code>curl | sh</code>, make sure <code>~/.local/bin</code> is on your <code>PATH</code>.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-tag">Auto-Update</div>
+          <h3>Built-in updates</h3>
+          <p>protoagent checks for new releases automatically. Update in one click from <strong>Settings → About → Check for updates</strong>, run <code>protoagent update</code>, or use <code>brew upgrade</code>.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-tag">Source</div>
+          <h3>Build from source</h3>
+          <p>Requires Rust 1.89+. Clone <code>protoagent/protoagent</code> and run <code>./scripts/install.sh</code> (Linux) or <code>./scripts/install-macos.sh</code> (macOS). See <a href="/docs.html#install" style="color:var(--accent);text-decoration:underline">build dependencies</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-bottom" style="border-top:none;padding-top:0">
+        <div>protoagent · GPL-3.0-only · <a href="/" style="text-decoration:underline">protoagent.app</a></div>
+        <div><a href="/docs.html" style="text-decoration:underline">Docs</a> · <a href="https://github.com/protoagent/protoagent" style="text-decoration:underline">GitHub</a> · <a href="https://github.com/protoagent/homebrew-tap" style="text-decoration:underline">Homebrew Tap</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const INSTALL_TABS = {
+      "macos-brew": {
+        cmd: "brew install --cask --no-quarantine protoagent/tap/protoagent",
+        launchLabel: "Launch UI",
+        launchCmd: "open -a protoagent",
+        note: 'Installs <code>protoagent.app</code> to Applications and links <code>protoagent</code> onto <code>PATH</code>. Open from Spotlight/Applications or run the launch command above.'
+      },
+      "curl": {
+        cmd: "curl -fsSL https://protoagent.app/install.sh | sh",
+        launchLabel: "Launch UI",
+        launchCmd: "protoagent-ui",
+        note: 'Linux: run <code>protoagent-ui</code> (or open <strong>protoagent</strong> from your app menu; ensure <code>~/.local/bin</code> is on <code>PATH</code>). macOS: run <code>open ~/Applications/protoagent.app</code>.'
+      },
+      "linux-brew": {
+        cmd: "brew install protoagent/tap/protoagent",
+        launchLabel: "Launch UI",
+        launchCmd: "protoagent-ui",
+        note: 'Installs <code>protoagent</code>, <code>protoagentd</code>, and <code>protoagent-ui</code> via Linuxbrew. Run <code>protoagent-ui</code> to open the window.'
+      },
+      "node": {
+        cmd: "curl -fsSL https://protoagent.app/install.sh | sh -s -- --node",
+        launchLabel: "Connect from UI",
+        launchCmd: "protoagent node add my-server user@host",
+        note: 'Lightweight headless bundle (<code>protoagent</code> + <code>protoagentd</code> only, ~6 MB) for remote SSH fleet nodes. Run the command above on your desktop machine to connect.'
+      }
+    };
+
+    const cmdEl = document.getElementById("install-cmd");
+    const launchLabelEl = document.getElementById("launch-label");
+    const launchCmdEl = document.getElementById("launch-cmd");
+    const noteEl = document.getElementById("install-note");
+    const copyBtn = document.getElementById("copy-btn");
+    const copyLaunchBtn = document.getElementById("copy-launch-btn");
+
+    function selectTab(key) {
+      document.querySelectorAll(".tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === key);
+      });
+      const cfg = INSTALL_TABS[key];
+      cmdEl.textContent = cfg.cmd;
+      launchLabelEl.textContent = cfg.launchLabel;
+      launchCmdEl.textContent = cfg.launchCmd;
+      noteEl.innerHTML = cfg.note;
+      copyBtn.textContent = "Copy";
+      copyLaunchBtn.textContent = "Copy";
+    }
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => selectTab(btn.dataset.tab));
+    });
+
+    // Auto-select Linux curl tab on Linux visitors
+    if (/Linux/i.test(navigator.userAgent || "") && !/Android/i.test(navigator.userAgent || "")) {
+      selectTab("curl");
+    }
+
+    function wireCopy(button, target) {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          button.textContent = "Copied!";
+          setTimeout(() => { button.textContent = "Copy"; }, 1800);
+        } catch (_) {}
+      });
+    }
+    wireCopy(copyBtn, cmdEl);
+    wireCopy(copyLaunchBtn, launchCmdEl);
+
+    function fmtSize(bytes) {
+      return bytes ? (bytes / (1024 * 1024)).toFixed(1) + " MB" : "";
+    }
+
+    fetch("https://api.github.com/repos/protoagent/protoagent/releases/latest")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel || !rel.tag_name) return;
+        const tag = rel.tag_name;
+        document.getElementById("nav-version").textContent = tag;
+        document.getElementById("dl-version").textContent = tag;
+        document.getElementById("release-pill").href = rel.html_url;
+        document.getElementById("dl-notes").href = rel.html_url;
+
+        const byName = new Map((rel.assets || []).map((a) => [a.name, a]));
+        const mac = byName.get(`protoagent-${tag}-aarch64-apple-darwin.zip`);
+        const lin = byName.get(`protoagent-${tag}-x86_64-unknown-linux-gnu.tar.gz`);
+        const nod = byName.get(`protoagent-node-${tag}-x86_64-unknown-linux-gnu.tar.gz`);
+        const sum = byName.get("SHA256SUMS.txt");
+
+        if (mac) {
+          document.getElementById("dl-macos").href = mac.browser_download_url;
+          document.getElementById("meta-macos").textContent = `aarch64-apple-darwin · .zip · ${fmtSize(mac.size)}`;
+        }
+        if (lin) {
+          document.getElementById("dl-linux").href = lin.browser_download_url;
+          document.getElementById("meta-linux").textContent = `x86_64-unknown-linux-gnu · .tar.gz · ${fmtSize(lin.size)}`;
+        }
+        if (nod) {
+          document.getElementById("dl-node").href = nod.browser_download_url;
+          document.getElementById("meta-node").textContent = `protoagent + protoagentd · .tar.gz · ${fmtSize(nod.size)}`;
+        }
+        if (sum) {
+          document.getElementById("dl-sums").href = sum.browser_download_url;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
