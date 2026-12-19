@@ -154,17 +154,25 @@ launch = "agy"</code></pre></div>
         <li><strong>GPU Terminal:</strong> full <code>wgpu</code>-accelerated <code>alacritty_terminal</code> emulator with Kitty keyboard protocol, OSC-8 hyperlinks, OSC-52 clipboard, split panes, tab groups, and detachable windows.</li>
       </ul>
 
-      <h2 id="workspace">PR Viewer, Linear &amp; Files</h2>
+      <h2 id="workspace">Session Inspector, PR Viewer, Linear &amp; Files</h2>
+      <h3>Right-hand Session Inspector</h3>
+      <p>Toggle the Inspector panel with <code>Ctrl+I</code> (<code>Cmd+I</code> on macOS) to inspect everything produced by the selected session across three live tabs:</p>
       <ul>
-        <li><strong>Inspector:</strong> live session status, touched files, detected PR/issue links, CPU/RAM metrics, and structured activity timeline.</li>
-        <li><strong>Built-in PR Viewer:</strong> inspect open GitHub pull requests with hybrid git/REST diffs, inline review comments, CI job logs, and one-click actions to hand review threads directly to an agent.</li>
-        <li><strong>Linear integration:</strong> any <code>https://linear.app/&lt;workspace&gt;/issue/&lt;ID&gt;</code> URL mentioned in a session is automatically detected and polled via the Linear GraphQL API — showing live title, workflow state, and comments right in the inspector.</li>
-        <li><strong>Files Dock:</strong> browse repository trees (local or remote over SSH), preview rendered Markdown side by side, and validate JSON/TOML/YAML configs inline.</li>
+        <li><strong>Artifacts (<code>All · Pull requests · Links · Files</code>):</strong> automatically highlights every artifact extracted from the session — live GitHub PR cards (open/merged/draft, approval state, changes requested, re-review flags), live Linear issue cards, commit links, URLs, and touched files.</li>
+        <li><strong>Resources:</strong> live CPU %, RSS memory, process tree inside the session, and enforced cgroup/rlimit budgets.</li>
+        <li><strong>Activity:</strong> full model telemetry — wall-clock breakdown (Commands, Waiting for you, Model, Tools), total dollar cost and cached input/output tokens per model, live context window fill, active permission mode, changed files (<code>+N -M</code>), subagent runs, and invoked skills.</li>
       </ul>
-      <h3>Enabling Linear</h3>
-      <p>Create a personal API key in Linear and add it to <code>&lt;project&gt;/.env.proto</code> (kept local to that project):</p>
+
+      <h3>Built-in PR Viewer</h3>
+      <p>Click any PR in the Inspector or PR screen to open it in a workspace tab with <code>Overview</code>, <code>Files</code> (hybrid git/REST diffs), <code>Checks</code> (CI job logs), <code>Commits</code>, and <code>Status</code>. From the PR header you can submit reviews and inline comments (Approve / Request changes / Comment), toggle <code>Draft</code>, run <code>Update branch</code>, <code>Merge</code> directly, or hand review threads straight back to an agent session.</p>
+
+      <h3>Linear Integration</h3>
+      <p>Any <code>https://linear.app/&lt;workspace&gt;/issue/&lt;ID&gt;</code> URL mentioned in a session is automatically detected and polled via the Linear GraphQL API — showing live title, workflow state, subtasks, and comments right in the Inspector. Add a personal API key to <code>&lt;project&gt;/.env.proto</code> (kept local to that project):</p>
       <div class="docs-pre"><pre><code># &lt;project&gt;/.env.proto
 LINEAR_API_KEY=lin_api_...</code></pre></div>
+
+      <h3>Files Dock</h3>
+      <p>Browse local or remote (SSH) repository trees, preview rendered Markdown side by side, and validate JSON/TOML/YAML configs inline.</p>
 
       <h2 id="pipelines">Pipelines &amp; Human Gates</h2>
       <p>Save pipeline definitions in <code>&lt;project&gt;/.protoagent/pipelines/&lt;name&gt;.toml</code> to chain autonomous agent steps, shell checks, and human decision gates:</p>

@@ -540,6 +540,33 @@ h2 {
 .code-panel .ok { color: var(--ok); }
 .code-panel .hl { color: var(--blue); }
 
+.visual-shot {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.5);
+}
+
+.visual-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.inspector-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.inspector-pair .visual-shot img {
+  max-height: 520px;
+  object-fit: cover;
+  object-position: top;
+}
+
 /* Tables */
 .table-wrap {
   overflow-x: auto;

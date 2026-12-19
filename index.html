@@ -75,6 +75,7 @@
       <div class="shot-switcher">
         <button class="shot-btn active" data-shot="assets/feed-claude.png" data-caption="Claude Code — Structured Feed, Inline Diffs &amp; Permission Prompts" type="button">Structured Feed</button>
         <button class="shot-btn" data-shot="assets/feed-plan.png" data-caption="Plan Review, Split Diffs &amp; Subagent Progress" type="button">Plan Review &amp; Split Diff</button>
+        <button class="shot-btn" data-shot="assets/pr-viewer.png" data-caption="Built-in PR Viewer — Diffs, CI Checks, Comments &amp; One-Click Merge" type="button">PR Viewer</button>
         <button class="shot-btn" data-shot="assets/feed-composer.png" data-caption="Slash Command Autocomplete, Image Attachments &amp; Model Pickers" type="button">Composer &amp; Pickers</button>
         <button class="shot-btn" data-shot="assets/feed-agy.png" data-caption="Antigravity CLI — Native Tool Cards &amp; Diffs" type="button">Antigravity CLI</button>
       </div>
@@ -152,30 +153,44 @@ protoagent move refactor --from devbox</pre>
         </div>
       </div>
 
-      <div class="chapter">
+      <div class="chapter" id="inspector">
         <div class="chap-text">
-          <h3>Review in context without leaving the workspace</h3>
-          <p>Switch seamlessly between structured agent feeds, raw GPU terminals, repository files, and GitHub pull requests — locally or over SSH.</p>
+          <h3>Live Session Inspector: artifacts, PRs, resources &amp; model activity</h3>
+          <p>Every session gets a dedicated right-hand Inspector column with three live tabs — so you never have to scroll back through thousands of terminal lines to see what an agent touched, opened, or spent.</p>
           <ul class="chap-list">
-            <li><strong>Structured Feed:</strong> unified and side-by-side split diffs, reviewable implementation plans, inline permission approvals, slash-command autocomplete, and image paste.</li>
-            <li><strong>Built-in PR Viewer &amp; Linear:</strong> inspect hybrid git/REST diffs, CI check logs, live Linear issue cards (status &amp; comments), and hand review threads straight back to an agent.</li>
-            <li><strong>Files Dock &amp; Pipelines:</strong> browse local or remote trees with Markdown split preview, plus optional TOML pipelines (<code>agent → check → gate</code>) when you want repeatable loops.</li>
+            <li><strong>Artifacts (<code>All · Pull requests · Links · Files</code>):</strong> automatically extracts and highlights every PR (with live approve / changes requested / re-review status), Linear issue card, commit, link, and edited file produced during the session.</li>
+            <li><strong>Resources:</strong> live CPU, RAM, process tree, and enforced cgroup/rlimit memory &amp; PID budgets for the session.</li>
+            <li><strong>Model Activity:</strong> full breakdown of wall time (Commands, Waiting for you, Model, Tools), dollar cost &amp; cached input/output tokens per model, live context window usage, permission mode, changed files (<code>+N -M</code>), subagents, and invoked skills.</li>
           </ul>
         </div>
         <div class="chap-visual">
-          <div class="code-panel">
-            <div class="code-panel-head"><span>CLI &amp; UI in Live Sync</span><span>Shell</span></div>
-            <pre><span class="cm"># Register a repo and launch an isolated Claude session</span>
-cd my-repo
-protoagent init
-protoagent new -a claude --worktree -n fix-auth
+          <div class="inspector-pair">
+            <div class="visual-shot">
+              <div class="code-panel-head"><span>Artifacts · PRs &amp; Links</span><span>Inspector</span></div>
+              <img src="assets/inspector-prs.png" alt="protoagent Inspector Artifacts and PRs">
+            </div>
+            <div class="visual-shot">
+              <div class="code-panel-head"><span>Model Activity &amp; Cost</span><span>Inspector</span></div>
+              <img src="assets/inspector-activity.png" alt="protoagent Inspector Model Activity and Token Cost">
+            </div>
+          </div>
+        </div>
+      </div>
 
-<span class="cm"># Detach with Ctrl-] — session keeps running in protoagentd</span>
-protoagent ls
-protoagent open fix-auth
-
-<span class="cm"># Keep protoagent current in one command</span>
-protoagent update</pre>
+      <div class="chapter reverse" id="pr-review">
+        <div class="chap-text">
+          <h3>Review, comment &amp; merge pull requests without leaving the app</h3>
+          <p>Click any PR card in the Inspector or project PR list to open it in a built-in workspace tab — inspect diffs, check CI logs, leave review comments, update the branch, or merge in one click.</p>
+          <ul class="chap-list">
+            <li><strong>Full PR workspace:</strong> <code>Overview</code>, <code>Files</code> (hybrid git/REST diffs), <code>Checks</code> (live CI job logs), <code>Commits</code>, and <code>Status</code> (review &amp; merge readiness).</li>
+            <li><strong>Interactive review actions:</strong> post comments, approve or request changes, toggle <code>Draft</code>, click <code>Update branch</code>, or hit <code>Merge</code> right from the PR header.</li>
+            <li><strong>Agent Bridge &amp; Linear:</strong> send review threads straight back to a running agent session with one click, and view linked Linear issues with live workflow state and comments.</li>
+          </ul>
+        </div>
+        <div class="chap-visual">
+          <div class="visual-shot">
+            <div class="code-panel-head"><span>Built-in PR Viewer</span><span>Review · Comment · Merge</span></div>
+            <img src="assets/pr-viewer.png" alt="protoagent built-in PR Viewer with Review, Update branch, and Merge controls">
           </div>
         </div>
       </div>
