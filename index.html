@@ -115,12 +115,12 @@
          └──────────┬───────────┘
                     ▼
          ┌─────────────────────┐
-         │     <span class="ok">protoagentd</span>     │  <span class="cm">crash-only daemon</span>
-         │  subreaper · cgroup │  <span class="cm">ring buffers · hooks</span>
-         └──┬───────┬───────┬──┘
-            │       │       │
-            ▼       ▼       ▼
-         <span class="hl">claude</span>    <span class="hl">agy</span>   <span class="hl">opencode</span>  <span class="cm">PTY / headless + SSH fleet</span></pre>
+         │     <span class="ok">protoagentd</span>     │  <span class="cm">crash-only · mio event loop</span>
+         │  subreaper · cgroup │  <span class="cm">watch_delta · ring buffers</span>
+         └──┬────┬─────┬────┬──┘
+            │    │     │    │
+            ▼    ▼     ▼    ▼
+         <span class="hl">claude</span> <span class="hl">agy</span> <span class="hl">codex</span> <span class="hl">opencode</span>  <span class="cm">PTY / headless + SSH fleet</span></pre>
           </div>
         </div>
       </div>
@@ -132,6 +132,7 @@
           <ul class="chap-list">
             <li><strong>6 MB headless node binary:</strong> install only <code>protoagent</code> + <code>protoagentd</code> on servers via <code>install.sh --node</code>.</li>
             <li><strong>Live session migration:</strong> <code>protoagent move</code> packages the agent conversation and worktree branch (auto-committing dirty edits as WIP) and resumes it on the target machine.</li>
+            <li><strong>Incremental delta sync &amp; per-node catalogs:</strong> <code>watch_delta</code> pushes only changed sessions and revision counters (15-byte idle keepalive over SSH), while each remote node serves its own discovered models, efforts, and custom agents.</li>
             <li><strong>Fleet telemetry:</strong> live CPU, RAM, load average, and disk gauges per node right in the sidebar.</li>
           </ul>
         </div>
@@ -205,12 +206,12 @@ protoagent move refactor --from devbox</pre>
         <div class="bento-cell">
           <div class="bento-tag">Rendering</div>
           <h3>Rust + wgpu GPU</h3>
-          <p>Native desktop UI built with <code>iced</code> and a GPU-accelerated <code>alacritty_terminal</code>. Zero Electron, zero bundled browser.</p>
+          <p>Native desktop UI built with <code>iced</code> and a GPU-accelerated <code>alacritty_terminal</code> with per-scale glyph atlases for mixed-DPI displays, virtualized diffs, and background Markdown preview. Zero Electron, zero bundled browser.</p>
         </div>
         <div class="bento-cell">
           <div class="bento-tag">Isolation</div>
           <h3>Crash-only daemon</h3>
-          <p>Bounded ring buffers per session, Linux child subreaper, cgroup/rlimit memory budgets, and zero zombie processes.</p>
+          <p>Non-blocking <code>mio</code> event loop serving 500+ concurrent clients with flat thread count, conflict-free multi-client attach modes, bounded ring buffers, Linux child subreaper, and cgroup/rlimit budgets.</p>
         </div>
         <div class="bento-cell">
           <div class="bento-tag">Storage</div>
@@ -228,7 +229,7 @@ protoagent move refactor --from devbox</pre>
     <section id="agents">
       <div class="kicker">Supported Agents</div>
       <h2>Bring the CLI agents you already use</h2>
-      <p class="section-sub">protoagent wraps your existing, logged-in agent CLIs directly — no proxy server, no vendor lock-in, and full support for custom profiles.</p>
+      <p class="section-sub">protoagent wraps your existing, logged-in agent CLIs directly — no proxy server, no vendor lock-in, per-node discovered model and custom-agent catalogs across your SSH fleet, and full support for custom profiles.</p>
 
       <div class="table-wrap">
         <table>
@@ -271,7 +272,7 @@ protoagent move refactor --from devbox</pre>
               <td><strong>Codex CLI</strong></td>
               <td><code>codex</code></td>
               <td><span class="badge-ok">Full</span></td>
-              <td><span class="badge-ok">Transcript</span></td>
+              <td><span class="badge-ok">Transcript + Activity</span></td>
               <td><span class="badge-ok">Yes</span></td>
               <td><span class="badge-ok">Yes</span></td>
             </tr>
