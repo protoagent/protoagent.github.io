@@ -567,6 +567,12 @@ h2 {
   object-position: top;
 }
 
+.shot-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 /* Tables */
 .table-wrap {
   overflow-x: auto;

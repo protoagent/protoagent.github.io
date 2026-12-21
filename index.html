@@ -78,6 +78,7 @@
         <button class="shot-btn" data-shot="assets/pr-viewer.png" data-caption="Built-in PR Viewer — Diffs, CI Checks, Comments &amp; One-Click Merge" type="button">PR Viewer</button>
         <button class="shot-btn" data-shot="assets/feed-composer.png" data-caption="Slash Command Autocomplete, Image Attachments &amp; Model Pickers" type="button">Composer &amp; Pickers</button>
         <button class="shot-btn" data-shot="assets/feed-agy.png" data-caption="Antigravity CLI — Native Tool Cards &amp; Diffs" type="button">Antigravity CLI</button>
+        <button class="shot-btn" data-shot="assets/project-config.png" data-caption="Agent Config Hub — Multi-File Skill Bundles, Hooks, MCP &amp; Node Clients" type="button">Agent Config</button>
       </div>
       <div class="shot-frame">
         <div class="shot-bar">
@@ -192,6 +193,30 @@ protoagent move refactor --from devbox</pre>
           <div class="visual-shot">
             <div class="code-panel-head"><span>Built-in PR Viewer</span><span>Review · Comment · Merge</span></div>
             <img src="assets/pr-viewer.png" alt="protoagent built-in PR Viewer with Review, Update branch, and Merge controls">
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter" id="agent-config">
+        <div class="chap-text">
+          <h3>Inspect &amp; edit every agent config — per project and per node</h3>
+          <p>Stop hunting through scattered dotfiles. protoagent discovers and structures the native configuration files of <code>Claude Code</code>, <code>Antigravity CLI</code>, <code>Codex</code>, and <code>OpenCode</code> right inside the workspace — identically for your local machine and remote SSH nodes.</p>
+          <ul class="chap-list">
+            <li><strong>Project Config Hub:</strong> browse instructions (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, rules), expandable multi-file skill bundles (<code>SKILL.md</code>, <code>scripts/*</code>, <code>references/*</code>) with <code>Open</code>, <code>Open folder</code>, and one-click <code>Run</code>, plus hooks, MCP servers, and write-only <code>0600</code> <code>.env.proto</code> integrations.</li>
+            <li><strong>Client-first Node Agents (<code>~</code>):</strong> open any node's <code>Agents</code> tab to see which CLI binaries are installed (with cached versions), filter by category, and inspect each client's user-level instructions, skills, hooks, settings, and <code>~/.protoagent/agents.d/*.toml</code> profiles.</li>
+            <li><strong>Role &amp; Pipeline cross-links:</strong> category-tinted entity pills and pickers connect roles and pipelines straight to project skills, hooks, and models — catching broken references before a run starts.</li>
+          </ul>
+        </div>
+        <div class="chap-visual">
+          <div class="shot-stack">
+            <div class="visual-shot">
+              <div class="code-panel-head"><span>Project Config</span><span>Skills · Hooks · MCP · Integrations</span></div>
+              <img src="assets/project-config.png" alt="protoagent Project Config Hub with expandable multi-file skill bundles">
+            </div>
+            <div class="visual-shot">
+              <div class="code-panel-head"><span>Node Agents (~)</span><span>Client-First · Local &amp; Remote SSH</span></div>
+              <img src="assets/node-agents.png" alt="protoagent Node Agents tab showing installed CLI clients and user configs">
+            </div>
           </div>
         </div>
       </div>
